@@ -4,8 +4,15 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import pl.piotrtrybala.cli.args.Argument;
 import pl.piotrtrybala.cli.args.CommandArgs;
+import pl.piotrtrybala.sdk.ClientContext;
+import pl.piotrtrybala.sdk.IClient;
+import pl.piotrtrybala.sdk.impl.Client;
 
 import java.io.Console;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.CharBuffer;
+import java.nio.channels.SocketChannel;
 
 public class Entrypoint {
 
@@ -15,11 +22,21 @@ public class Entrypoint {
     private final CommandArgs commandArgs;
     private final EntrypointConfig config;
     private final Prompt prompt;
+    private IClient client;
 
     private Entrypoint(String[] args) {
         this.commandArgs = new CommandArgs(args);
         this.prompt = new Prompt();
         this.config = new EntrypointConfig();
+
+        EntrypointConfig.ConnectionConfig connectionConfig = this.config.getConnectionConfig();
+
+        this.client = new Client(
+                connectionConfig.port(),
+                connectionConfig.host()
+        );
+
+        this.client.start();
     }
 
     public static void initialize(String[] args) {
@@ -56,10 +73,11 @@ public class Entrypoint {
 
 
 
-            while(true) {
-
+            while (true) {
+                String command = prompt.readLine("> ");
+                System.out.println("ECHO: " + command);
             }
-        } catch(Exception e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }

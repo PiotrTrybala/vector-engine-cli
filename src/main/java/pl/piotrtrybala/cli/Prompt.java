@@ -1,23 +1,18 @@
 package pl.piotrtrybala.cli;
 
-import pl.piotrtrybala.cli.client.Client;
-import pl.piotrtrybala.cli.client.ClientImpl;
+import pl.piotrtrybala.sdk.IClient;
 
 import java.io.Console;
-import java.nio.charset.StandardCharsets;
-import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class Prompt {
 
     private final Console console;
     private final Scanner scanner;
-    private final Client client;
 
     public Prompt() {
         this.console = System.console();
         this.scanner = new Scanner(System.in);
-        this.client = new ClientImpl();
     }
 
     public String readLine(String prompt) {

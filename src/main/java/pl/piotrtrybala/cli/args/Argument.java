@@ -5,7 +5,7 @@ import java.util.Objects;
 public class Argument {
 
     private final String key;
-    private Object value;
+    private final Object value;
 
     public Argument(String key, String value) {
         this.key = key;

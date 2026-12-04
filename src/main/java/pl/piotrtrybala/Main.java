@@ -4,20 +4,12 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import pl.piotrtrybala.cli.Entrypoint;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.net.Socket;
-import java.net.SocketException;
-import java.net.UnknownHostException;
-import java.util.Scanner;
-
 public class Main {
 
     private static final Logger LOGGER = LogManager.getLogger(Main.class.getName());
 
     static void main(String[] args) {
+
         Entrypoint.initialize(args);
         Entrypoint.getInstance().run();
 
