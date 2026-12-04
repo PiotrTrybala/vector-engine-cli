@@ -7,18 +7,9 @@ public class EntrypointConfig {
 
     private final ConnectionConfig connectionConfig;
 
-    public static class ConnectionConfig {
-        private final int port;
-        private final String host;
-
+    public record ConnectionConfig(int port, String host) {
         public ConnectionConfig() {
-            this.port = PORT;
-            this.host = HOST;
-        }
-
-        public ConnectionConfig(int port, String host) {
-            this.port = port;
-            this.host = host;
+            this(PORT, HOST);
         }
     }
 
