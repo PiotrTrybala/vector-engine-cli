@@ -12,7 +12,10 @@ public class Entrypoint {
 
     private final Prompt prompt;
 
-    private Entrypoint() {
+    private Entrypoint(String[] args) {
+
+
+
         this.prompt = new Prompt();
     }
 
@@ -21,7 +24,7 @@ public class Entrypoint {
             throw new IllegalStateException("instance is already initialized");
         }
         LOGGER.info("initializing entrypoint");
-        instance = new Entrypoint();
+        instance = new Entrypoint(args);
     }
 
     public static Entrypoint getInstance() {
