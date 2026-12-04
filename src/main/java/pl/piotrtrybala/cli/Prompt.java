@@ -4,6 +4,8 @@ import pl.piotrtrybala.cli.client.Client;
 import pl.piotrtrybala.cli.client.ClientImpl;
 
 import java.io.Console;
+import java.nio.charset.StandardCharsets;
+import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class Prompt {
@@ -20,32 +22,20 @@ public class Prompt {
 
     public String readLine(String prompt) {
         if (this.console != null) {
-
-
-
+            return console.readLine(prompt);
         } else {
-
+            System.out.print(prompt);
+            return scanner.nextLine();
         }
-
     }
 
     public String readPassword(String prompt) {
         if (this.console != null) {
-
+            char[] password = console.readPassword(prompt);
+            return new String(password);
         } else {
-
+            System.out.print(prompt);
+            return scanner.nextLine();
         }
     }
-
-    public void run() {
-        while(true) {
-            String username = console.readLine("Enter username: ");
-            String password = new String(console.readPassword("Enter password: "));
-
-            System.out.println("Entered: " + username + " " + password);
-
-        }
-
-    }
-
 }
